@@ -1,0 +1,22 @@
+# Approves the owner's pull requests, so branch protection (1 required approval) lets the owner merge
+# without a second reviewer, while every other contributor still needs a real review.
+# pull_request_target always runs this file from the base branch, so a PR cannot change it to approve itself.
+name: auto-approve
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  approve:
+    if: github.event.pull_request.user.login == 'ravindra-khule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Approve the owner's PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr review "$PR_URL" --approve
