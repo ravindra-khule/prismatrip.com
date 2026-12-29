@@ -2,7 +2,7 @@
 
 A single-page marketing site for the PrismaTrip booking system   plain HTML, no
 build step, no dependencies. It lives on its own domain and links to the live
-booking app (`https://booking.prismadot.com`) as the product demo.
+booking app (`https://demo.prismatrip.com`) as the product demo.
 
 ## Files
 
@@ -41,7 +41,7 @@ The page is configured for **prismatrip.com**: canonical URL, `og:url`,
 `og:image` and both `mailto:` links (`info@prismatrip.com`). If the final
 domain changes, find-replace `prismatrip.com` across `index.html`.
 
-Demo links to `https://booking.prismadot.com` are intentional   do not replace.
+Demo links point at `https://demo.prismatrip.com`.
 
 ## Contact form
 
@@ -91,7 +91,7 @@ First-time setup on a new domain (manual, once):
 4. Once HTTPS works, uncomment the "Force HTTPS" block in `.htaccess`.
 5. Verify `https://prismatrip.com/` and `https://www.prismatrip.com/` load,
    the favicon shows, the two mockup images render, and the demo buttons
-   reach `booking.prismadot.com`.
+   reach `demo.prismatrip.com`.
 
 ## Editing
 
