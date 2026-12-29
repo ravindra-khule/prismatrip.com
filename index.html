@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PrismaTrip — Booking system for tour operators</title>
-  <meta name="description" content="PrismaTrip is a complete booking system and CRM for tour operators: online booking wizard, card payments, customer portal, invoicing and admin dashboard — all in one.">
+  <title>PrismaTrip | Booking system for tour operators</title>
+  <meta name="description" content="PrismaTrip is a complete booking system and CRM for tour operators: online booking wizard, card payments, customer portal, invoicing and admin dashboard, all in one.">
   <link rel="canonical" href="https://prismatrip.com/">
   <meta name="theme-color" content="#0d2038">
 
   <!-- Social sharing -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PrismaTrip — Booking system for tour operators">
-  <meta property="og:description" content="Online booking, payments, customer portal, invoicing and admin — one system for your tour business.">
+  <meta property="og:title" content="PrismaTrip | Booking system for tour operators">
+  <meta property="og:description" content="Online booking, payments, customer portal, invoicing and admin in one system for your tour business.">
   <meta property="og:url" content="https://prismatrip.com/">
   <meta property="og:image" content="https://prismatrip.com/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Icons -->
-  <link rel="icon" type="image/png" href="assets/logo-icon.png?v=2">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="icon" type="image/png" href="assets/logo-icon.png?v=4">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=4">
 
   <!-- Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +30,8 @@
     :root {
       --primary: #1faa5f;          /* "Trip" green */
       --primary-hover: #17894d;
-      --navy: #0d2038;             /* deep navy — dark sections */
-      --navy-2: #16345e;           /* lighter navy — accents */
+      --navy: #0d2038;             /* deep navy, dark sections */
+      --navy-2: #16345e;           /* lighter navy, accents */
       --orange: #f2991f;           /* balloon / sunset orange */
       --white: #ffffff;
       --beige: #fdf4e3;            /* warm cream band */
@@ -192,7 +192,7 @@
       transform: translateY(-1px);
       box-shadow: 0 5px 18px rgba(13,32,56,.3);
     }
-    .brand-logo img { height: 32px; width: auto; }
+    .brand-logo img { height: 42px; width: auto; }
 
     .main-nav {
       display: flex;
@@ -757,9 +757,58 @@
       55%, 100% { left: 130%; }
     }
     .cta .container { position: relative; z-index: 1; }
+    .cta-inner {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 56px;
+      align-items: center;
+      text-align: left;
+    }
+    .cta .eyebrow { color: rgba(255,255,255,.9); }
+    .cta .eyebrow::before { background: var(--white); animation-name: pulseDotW; }
+    @keyframes pulseDotW {
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,.5); }
+      50%      { opacity: .55; transform: scale(.75); box-shadow: 0 0 0 6px rgba(255,255,255,0); }
+    }
     .cta h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 14px; }
-    .cta p { color: rgba(255,255,255,.85); max-width: 520px; margin: 0 auto 34px; font-size: 1.05rem; }
-    .cta .btn { margin: 0 7px; }
+    .cta-copy p { color: rgba(255,255,255,.85); max-width: 46ch; margin-bottom: 30px; font-size: 1.05rem; }
+    .cta-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .contact-form {
+      background: var(--white);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 30px 28px;
+      box-shadow: 0 30px 60px rgba(0,0,0,.28);
+    }
+    .contact-form h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; }
+    .contact-form .cf-sub { font-size: .85rem; color: var(--muted); margin: 4px 0 18px; }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      font: inherit;
+      font-size: .92rem;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      background: var(--white);
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .contact-form textarea { resize: vertical; min-height: 104px; }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31,170,95,.15);
+    }
+    .contact-form .btn { width: 100%; justify-content: center; }
+    .contact-form .btn:disabled { opacity: .7; cursor: wait; }
+    .cf-status { font-size: .85rem; margin-top: 10px; min-height: 1.1em; }
+    .cf-status.ok  { color: var(--primary-hover); font-weight: 600; }
+    .cf-status.err { color: #c2410c; font-weight: 600; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    @media (max-width: 960px) { .cta-inner { grid-template-columns: 1fr; gap: 40px; } }
     .cta .btn-light {
       background: var(--white);
       color: var(--primary);
@@ -796,7 +845,7 @@
       padding: 60px 0 48px;
     }
     .footer-brand p { margin: 18px 0 0; max-width: 34ch; line-height: 1.65; }
-    .footer-brand .brand-logo img { height: 46px; }
+    .footer-brand .brand-logo img { height: 60px; }
     .socials { display: flex; gap: 10px; margin-top: 22px; }
     .socials a {
       width: 38px; height: 38px;
@@ -852,7 +901,7 @@
 
       /* header: compact logo chip so the hamburger fits comfortably */
       .brand-logo { padding: 5px 10px; border-radius: 9px; }
-      .brand-logo img { height: 24px; }
+      .brand-logo img { height: 32px; }
 
       /* hero: tighter rhythm, full-width buttons */
       .hero { padding: calc(var(--header-h) + 48px) 0 72px; }
@@ -896,7 +945,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="PrismaTrip home">
-        <span class="brand-logo"><img src="assets/logo.png?v=2" alt="PrismaTrip"></span>
+        <span class="brand-logo"><img src="assets/logo.png?v=4" alt="PrismaTrip"></span>
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mainNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -908,7 +957,7 @@
         <a class="nav-link" href="#how">How it works</a>
         <a class="nav-link" href="#demo">Product</a>
         <a class="nav-link" href="#cta">Contact</a>
-        <a class="btn btn-primary" href="https://booking.prismadot.com" target="_blank" rel="noopener">Live demo</a>
+        <a class="btn btn-primary" href="https://demo.prismatrip.com/" target="_blank" rel="noopener">Live demo</a>
       </nav>
     </div>
   </header>
@@ -921,11 +970,11 @@
         <div>
           <h1 class="anim-up anim-1">Booking software built for <span class="accent">tour operators</span></h1>
           <p class="lead anim-up anim-2">
-            PrismaTrip gives your customers a smooth online booking experience — and gives you
+            PrismaTrip gives your customers a smooth online booking experience, and gives you
             one dashboard for bookings, payments, customers, invoicing and marketing.
           </p>
           <div class="hero-ctas anim-up anim-3">
-            <a class="btn btn-primary" href="https://booking.prismadot.com" target="_blank" rel="noopener">View live demo <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn-primary" href="https://demo.prismatrip.com/" target="_blank" rel="noopener">View live demo <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             <a class="btn btn-outline" href="#cta">Get in touch</a>
           </div>
           <div class="hero-badges anim-up anim-4">
@@ -940,7 +989,7 @@
           <div class="mockup" aria-label="Preview of the PrismaTrip admin dashboard">
             <div class="mockup-bar"><i></i><i></i><i></i></div>
             <div class="mockup-body">
-              <!-- CSS placeholder — hidden automatically when assets/hero-mockup.png exists -->
+              <!-- CSS placeholder, hidden automatically when assets/hero-mockup.png exists -->
               <div class="mockup-skeleton" aria-hidden="true">
                 <div class="sk-sidebar"><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <div class="sk-main">
@@ -970,7 +1019,7 @@
         <div class="section-head reveal">
           <span class="eyebrow">Everything in one place</span>
           <h2>Run your whole tour business from one system</h2>
-          <p>From the first click to the final invoice — bookings, payments, customers and marketing work together.</p>
+          <p>From the first click to the final invoice, bookings, payments, customers and marketing work together.</p>
         </div>
 
         <div class="features-grid">
@@ -979,7 +1028,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
             </div>
             <h3>Online booking wizard</h3>
-            <p>A step-by-step checkout your customers finish in minutes — dates, add-ons, details, done.</p>
+            <p>A step-by-step checkout your customers finish in minutes: dates, add-ons, details, done.</p>
           </div>
 
           <div class="feature-card reveal" data-delay="2">
@@ -1003,7 +1052,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
             </div>
             <h3>Admin dashboard &amp; CRM</h3>
-            <p>Bookings, customers, groups and communication logs — your team works from one screen.</p>
+            <p>Bookings, customers, groups and communication logs. Your team works from one screen.</p>
           </div>
 
           <div class="feature-card reveal" data-delay="1">
@@ -1027,7 +1076,7 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
             </div>
             <h3>Invoices &amp; reports</h3>
-            <p>Branded PDF invoices, payment tracking and finance reports — ready for Fortnox.</p>
+            <p>Branded PDF invoices, payment tracking and finance reports, ready for Fortnox.</p>
           </div>
 
           <div class="feature-card reveal" data-delay="4">
@@ -1063,7 +1112,7 @@
           <div class="step reveal" data-delay="3">
             <span class="step-num">03</span>
             <h3>You manage it all in admin</h3>
-            <p>Track bookings, send invoices, email customers and follow the numbers — all in one dashboard.</p>
+            <p>Track bookings, send invoices, email customers and follow the numbers, all in one dashboard.</p>
           </div>
         </div>
       </div>
@@ -1080,14 +1129,14 @@
               <span class="badge-item">RAZORPAY</span>
               <span class="badge-item">FORTNOX</span>
               <span class="badge-item">SMS &amp; WHATSAPP</span>
-              <span class="badge-item">5 LANGUAGES</span>
+              <span class="badge-item">MULTI-LANGUAGE</span>
             </div>
             <div class="badges-group" aria-hidden="true">
               <span class="badge-item">STRIPE</span>
               <span class="badge-item">RAZORPAY</span>
               <span class="badge-item">FORTNOX</span>
               <span class="badge-item">SMS &amp; WHATSAPP</span>
-              <span class="badge-item">5 LANGUAGES</span>
+              <span class="badge-item">MULTI-LANGUAGE</span>
             </div>
           </div>
         </div>
@@ -1100,13 +1149,13 @@
         <div class="reveal">
           <span class="eyebrow">See it in action</span>
           <h2>A live system, not a slide deck</h2>
-          <p class="sub">The demo runs the real product — browse tours as a customer, then look behind the scenes in the admin panel.</p>
+          <p class="sub">The demo runs the real product. Browse tours as a customer, then look behind the scenes in the admin panel.</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Public tour site with booking wizard</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Customer portal — "My Bookings"</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Customer portal: "My Bookings"</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Full admin: bookings, finance, marketing, settings</li>
           </ul>
-          <a class="btn btn-primary" href="https://booking.prismadot.com" target="_blank" rel="noopener">Open the live demo <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a class="btn btn-primary" href="https://demo.prismatrip.com/" target="_blank" rel="noopener">Open the live demo <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
         <div class="reveal" data-delay="2">
           <div class="tilt">
@@ -1131,13 +1180,28 @@
       </div>
     </section>
 
-    <!-- ===== Final CTA ===== -->
+    <!-- ===== Final CTA + contact form ===== -->
     <section class="cta" id="cta">
-      <div class="container reveal">
-        <h2>Ready to take bookings online?</h2>
-        <p>Tell us about your tours and we'll show you how PrismaTrip fits your business.</p>
-        <a class="btn btn-light" href="mailto:info@prismatrip.com">info@prismatrip.com</a>
-        <a class="btn btn-ghost" href="https://booking.prismadot.com" target="_blank" rel="noopener">Try the demo</a>
+      <div class="container cta-inner">
+        <div class="cta-copy reveal">
+          <span class="eyebrow">Get started</span>
+          <h2>Ready to take bookings online?</h2>
+          <p>Tell us about your tours and we'll show you how PrismaTrip fits your business, or jump straight into the live demo.</p>
+          <div class="cta-ctas">
+            <a class="btn btn-light" href="mailto:info@prismatrip.com">info@prismatrip.com</a>
+            <a class="btn btn-ghost" href="https://demo.prismatrip.com/" target="_blank" rel="noopener">Try the demo</a>
+          </div>
+        </div>
+        <form class="contact-form reveal" id="contactForm" data-delay="2" novalidate>
+          <h3>Send us a message</h3>
+          <p class="cf-sub">We usually reply within one business day.</p>
+          <input type="text" name="name" placeholder="Your name" required autocomplete="name">
+          <input type="email" name="email" placeholder="Email address" required autocomplete="email">
+          <textarea name="message" placeholder="Tell us about your tours" required></textarea>
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit"><span class="cf-label">Send message</span></button>
+          <p class="cf-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
@@ -1148,13 +1212,11 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="brand-logo"><img src="assets/logo.png?v=2" alt="PrismaTrip"></span>
-          <p>Booking software and CRM for tour operators — publish tours, take bookings and payments, and run the whole operation from one dashboard.</p>
+          <span class="brand-logo"><img src="assets/logo.png?v=4" alt="PrismaTrip"></span>
+          <p>Booking software and CRM for tour operators. Publish tours, take bookings and payments, and run the whole operation from one dashboard.</p>
           <div class="socials">
-            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></a>
-            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
-            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-8h2.7l.4-3.2h-3.1V7.7c0-.9.3-1.6 1.6-1.6h1.7V3.2c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.6H7.6V13h2.8v8h3.1z"/></svg></a>
-            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+            <a href="https://www.linkedin.com/in/prismadot-technologies-276590394" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.55V9h3.57v11.45z"/></svg></a>
+            <a href="https://www.instagram.com/prismadot_/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></a>
           </div>
         </div>
         <div>
@@ -1163,7 +1225,7 @@
             <li><a href="#features">Features</a></li>
             <li><a href="#how">How it works</a></li>
             <li><a href="#demo">See it in action</a></li>
-            <li><a href="https://booking.prismadot.com" target="_blank" rel="noopener">Live demo</a></li>
+            <li><a href="https://demo.prismatrip.com/" target="_blank" rel="noopener">Live demo</a></li>
           </ul>
         </div>
         <div>
@@ -1171,25 +1233,25 @@
           <ul>
             <li><a href="https://prismadot.com" target="_blank" rel="noopener">About PrismaDot</a></li>
             <li><a href="#cta">Contact us</a></li>
-            <li><a href="#">Privacy policy</a></li>
-            <li><a href="#">Terms of service</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="terms.html">Terms of service</a></li>
           </ul>
         </div>
         <div>
           <h4>Get in touch</h4>
           <ul class="contact-list">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a href="mailto:info@prismatrip.com">info@prismatrip.com</a></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20a15.3 15.3 0 0 1 0-20z"/></svg><a href="https://booking.prismadot.com" target="_blank" rel="noopener">booking.prismadot.com</a></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 0 20a15.3 15.3 0 0 1 0-20z"/></svg><a href="https://demo.prismatrip.com/" target="_blank" rel="noopener">demo.prismatrip.com</a></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Serving tour operators worldwide</span></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year">2026</span> PrismaTrip — a product by PrismaDot. All rights reserved.</span>
+        <span>© <span id="year">2026</span> PrismaTrip, a product by PrismaDot. All rights reserved.</span>
         <span class="legal">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">Cookies</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="cookies.html">Cookies</a>
         </span>
       </div>
     </div>
@@ -1263,6 +1325,47 @@
 
     // ---- Footer year ----
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- Contact form (POST → contact.php → SMTP/mail to info@prismatrip.com) ----
+    const cf = document.getElementById('contactForm');
+    if (cf) cf.addEventListener('submit', async e => {
+      e.preventDefault();
+      const status = cf.querySelector('.cf-status');
+      const btn = cf.querySelector('button[type="submit"]');
+      const label = cf.querySelector('.cf-label');
+      const name = cf.name.value.trim();
+      const email = cf.email.value.trim();
+      const message = cf.message.value.trim();
+      status.className = 'cf-status';
+
+      if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !message) {
+        status.textContent = 'Please fill in all fields with a valid email.';
+        status.classList.add('err');
+        return;
+      }
+      btn.disabled = true;
+      label.textContent = 'Sending…';
+      try {
+        const res = await fetch('contact.php', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name, email, message, _honey: cf._honey.value })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && (data.success === 'true' || data.success === true)) {
+          status.textContent = 'Thanks! Your message has been sent. We\'ll be in touch soon.';
+          status.classList.add('ok');
+          cf.reset();
+        } else {
+          throw new Error(data.message || 'Send failed');
+        }
+      } catch {
+        status.innerHTML = 'Couldn\'t send right now. Email us at <a href="mailto:info@prismatrip.com">info@prismatrip.com</a> instead.';
+        status.classList.add('err');
+      }
+      btn.disabled = false;
+      label.textContent = 'Send message';
+    });
   </script>
 </body>
 </html>
