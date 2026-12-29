@@ -70,10 +70,12 @@ Notes:
 ## Deploying
 
 **prismatrip.com** deploys itself: a merge to `main` (or Actions > deploy > Run
-workflow) rsyncs the repo into the domain's docroot (`deploy.yml`). Files that
-live only on the server are kept: `mail-config.php`, the `demo/` and `ops/`
-symlinks into the app release, and `.well-known/`. Before each deploy a tarball
-of the docroot is saved under `~/prismatrip-app/shared/backups/`.
+workflow) rsyncs the repo into `public_html/prismatrip/` — a dedicated folder
+inside the docroot that the apex's `.htaccess` serves via a rewrite (that
+`.htaccess` is a server-only file, not in the repo). Tenant subdomain folders
+(`client1/`, `demo/`, `ops/`) live alongside and can never be touched by a
+deploy. `mail-config.php` lives inside the folder and is kept. Before each
+deploy a tarball of the folder is saved under `~/prismatrip-app/shared/backups/`.
 
 First-time setup on a new domain (manual, once):
 
