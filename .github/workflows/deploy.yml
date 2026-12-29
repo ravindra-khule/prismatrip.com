@@ -1,0 +1,66 @@
+# Ships the product site to the public docroot of prismatrip.com on every merge to main, or by hand
+# (Actions > deploy > Run workflow). rsync makes the docroot match the repo, except files that exist
+# only on the server: mail-config.php (mailbox credentials, created once by hand), the demo/ and ops/
+# symlinks into the app release, and .well-known/ (SSL certificate renewal).
+#
+# Settings > Secrets and variables > Actions:
+#   variables  DEPLOY_ENABLED=true (anything else: nothing is deployed), DEPLOY_HOST, DEPLOY_USER,
+#              DEPLOY_PATH (with a trailing slash), HEALTH_URL; optional DEPLOY_PORT
+#   secrets    DEPLOY_SSH_KEY, DEPLOY_KNOWN_HOSTS
+name: deploy
+run-name: deploy product site
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+      DEPLOY_PORT: ${{ vars.DEPLOY_PORT }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      HEALTH_URL: ${{ vars.HEALTH_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the PHP files
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: SSH setup
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy && chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'IdentityFile ~/.ssh/id_deploy\nIdentitiesOnly yes\n' >> ~/.ssh/config && chmod 600 ~/.ssh/config
+      - name: Deploy
+        run: |
+          set -e
+          SSH="ssh -p ${DEPLOY_PORT:-22}"
+          $SSH "$DEPLOY_USER@$DEPLOY_HOST" \
+            "tar czf ~/prismatrip-app/shared/backups/site-\$(date +%Y%m%d%H%M%S).tgz -C ~/domains/prismatrip.com public_html"
+          rsync -az --delete \
+            --exclude '/.git/' --exclude '/.github/' \
+            --exclude '/mail-config.php' \
+            --exclude '/demo' --exclude '/ops' \
+            --exclude '/demo.old' --exclude '/ops.old' \
+            --exclude '/.well-known/' \
+            -e "$SSH" ./ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH"
+      - name: Check the site
+        run: |
+          for i in 1 2 3; do curl -fsS "$HEALTH_URL" -o /dev/null && exit 0; sleep 5; done
+          echo "site check failed on $HEALTH_URL"; exit 1

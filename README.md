@@ -67,7 +67,15 @@ Notes:
 - Server-side validation + honeypot + header-injection guards are in
   `contact.php`; client-side validation is in the page script.
 
-## Deploying (Hostinger shared hosting)
+## Deploying
+
+**prismatrip.com** deploys itself: a merge to `main` (or Actions > deploy > Run
+workflow) rsyncs the repo into the domain's docroot (`deploy.yml`). Files that
+live only on the server are kept: `mail-config.php`, the `demo/` and `ops/`
+symlinks into the app release, and `.well-known/`. Before each deploy a tarball
+of the docroot is saved under `~/prismatrip-app/shared/backups/`.
+
+First-time setup on a new domain (manual, once):
 
 1. hPanel → **Add Website** → add the domain; point its DNS at Hostinger.
    Hostinger creates an isolated docroot (usually
